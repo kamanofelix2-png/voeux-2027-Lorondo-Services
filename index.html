@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10264f">
+  <meta name="description" content="Lorondo Services vous adresse ses meilleurs vœux de Noël et de bonne année 2027.">
+  <title>Joyeux Noël &amp; Bonne année 2027 — Lorondo Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true" id="snow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Lorondo Services — accueil">
+      <span class="brand-symbol" aria-hidden="true"><span></span><i></i></span>
+      <span class="brand-name"><strong>LORONDO</strong><b>SERVICES</b><small data-i18n="tagline">L’assurance pour tous vos services</small></span>
+    </a>
+    <div class="top-actions">
+      <label class="sr-only" for="language" data-i18n="language">Choisir la langue</label>
+      <select id="language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ro">Română</option>
+      </select>
+      <button class="share-button" id="shareButton" type="button" data-i18n="share">Partager</button>
+    </div>
+  </header>
+
+  <main class="greeting-card">
+    <div class="pine pine-left" aria-hidden="true">✦ ❄ ✦</div>
+    <div class="pine pine-right" aria-hidden="true">✦ ❄ ✦</div>
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <section class="card-content">
+      <div class="mini-brand">
+        <span class="mini-symbol" aria-hidden="true">L</span>
+        <div><strong>LORONDO <em>SERVICES</em></strong><small data-i18n="tagline">L’assurance pour tous vos services</small></div>
+      </div>
+      <div class="holiday-hat" aria-hidden="true">🎅</div>
+      <p class="eyebrow" data-i18n="season">En cette période de fête</p>
+      <h1 data-i18n="headline">Joyeux Noël&nbsp;!</h1>
+      <div class="gold-divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <p class="message" data-i18n="message">Lorondo Services vous adresse ses vœux les plus chaleureux de bonheur, de paix, de santé et de prospérité.</p>
+      <p class="new-year" data-i18n="newYear">Que la nouvelle année 2027 vous apporte de belles réussites, de nouvelles opportunités et de précieux moments de joie.</p>
+      <div class="signature">
+        <span data-i18n="signature">Avec toute notre gratitude,</span>
+        <strong>Lorondo Services</strong>
+      </div>
+      <div class="gold-divider bottom-divider" aria-hidden="true"><span></span><b>★</b><span></span></div>
+      <p class="closing" data-i18n="closing">Merci pour votre confiance. Au plaisir de vous accompagner en 2027.</p>
+    </section>
+
+    <div class="gift" aria-hidden="true"><span class="gift-ribbon"></span><span class="gift-bow"></span></div>
+    <div class="ornament ornament-red" aria-hidden="true"><span>❄</span></div>
+    <div class="ornament ornament-gold" aria-hidden="true"></div>
+    <div class="lantern" aria-hidden="true"><span></span><i></i></div>
+    <div class="snow-ground" aria-hidden="true"></div>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Lorondo Services</span>
+    <span data-i18n="footer">Tous nos vœux pour les fêtes et la nouvelle année.</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{--navy:#10264f;--blue:#1476b8;--red:#bd151b;--gold:#d79b25}
+html{min-height:100%;background:#e8f0fb}
+body{margin:0;min-height:100vh;color:var(--navy);font-family:Montserrat,Arial,sans-serif;background:radial-gradient(ellipse at 50% 32%,#fff 0,#f6f8ff 38%,#dce8f8 100%);overflow-x:hidden}
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 8px #9fb6d3;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.topbar{width:min(1120px,94%);margin:0 auto;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.brand-symbol{position:relative;width:38px;height:42px;border-left:7px solid var(--blue);border-radius:55% 0 0 55%;transform:skew(-13deg);flex-shrink:0}
+.brand-symbol:before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--blue);top:0;left:11px}
+.brand-symbol span{position:absolute;width:27px;height:7px;background:#a5a8ad;right:-12px;top:21px;border-radius:100%}
+.brand-symbol i{position:absolute;width:24px;height:7px;background:var(--blue);right:-5px;bottom:3px;border-radius:100%;transform:rotate(-25deg)}
+.brand-name{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:17px;letter-spacing:-.5px}
+.brand-name strong{color:var(--blue)}.brand-name b{color:#7b7f86}
+.brand-name small{flex-basis:100%;font-size:9px;font-weight:600;font-style:italic;letter-spacing:0;color:#333}
+.top-actions{display:flex;align-items:center;gap:9px}
+select,.share-button{border:1px solid #cbd6e5;background:#fff;color:var(--navy);border-radius:30px;padding:10px 14px;font:600 12px Montserrat,Arial,sans-serif}
+.share-button{background:var(--navy);color:white;border-color:var(--navy);cursor:pointer}
+.greeting-card{position:relative;isolation:isolate;width:min(960px,94%);min-height:680px;margin:6px auto 24px;padding:60px 24px 190px;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(247,250,255,.86) 66%,rgba(223,235,249,.9));box-shadow:0 25px 70px rgba(34,63,105,.17)}
+.card-content{position:relative;z-index:2;width:min(680px,100%);margin:0 auto;text-align:center}
+.mini-brand{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 30px}
+.mini-symbol{display:grid;place-items:center;width:58px;height:58px;border:5px solid var(--blue);border-right-color:#a5a8ad;border-radius:48% 10% 48% 10%;font-size:31px;font-weight:800;color:var(--blue);transform:rotate(-8deg)}
+.mini-brand div{display:flex;flex-direction:column;text-align:left;gap:4px}
+.mini-brand strong{font-size:clamp(18px,3vw,27px);letter-spacing:-1px;color:var(--blue)}
+.mini-brand em{font-style:normal;color:#85888e}
+.mini-brand small{font-size:11px;font-style:italic;color:#343a45}
+.holiday-hat{font-size:42px;line-height:1;margin:0 auto 5px;filter:drop-shadow(0 5px 3px #aab4c4)}
+.eyebrow{margin:8px 0 0;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;color:#9a762f}
+h1{font-family:"Great Vibes",cursive;font-size:clamp(70px,12vw,126px);font-weight:400;line-height:1.05;color:var(--red);margin:0 0 6px;text-shadow:0 2px 0 #fff,0 5px 14px rgba(137,0,0,.12)}
+.gold-divider{display:flex;align-items:center;justify-content:center;gap:13px;width:min(370px,85%);margin:8px auto 25px;color:var(--gold);font-size:26px}
+.gold-divider span{height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.gold-divider span:last-child{transform:scaleX(-1)}
+.message{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(23px,3.8vw,34px);line-height:1.28;margin:0 auto 18px;max-width:660px}
+.new-year{font-size:clamp(14px,2vw,17px);line-height:1.8;max-width:610px;margin:0 auto;color:#35435d}
+.signature{display:flex;flex-direction:column;gap:5px;margin:26px auto 12px;font-size:13px;color:#59657a}
+.signature strong{font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:var(--navy)}
+.bottom-divider{margin:12px auto 10px}.closing{font-size:12px;line-height:1.7;color:#52617a;margin:0 auto;max-width:500px}
+.pine{position:absolute;z-index:1;top:0;color:#17452e;font-size:45px;letter-spacing:8px;text-shadow:0 0 8px #c9d6c6;opacity:.9}
+.pine-left{left:10px;transform:rotate(25deg)}.pine-right{right:10px;transform:rotate(-25deg)}
+.glow{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff5c4;box-shadow:0 0 12px 5px #f4ca67;z-index:1}
+.glow-one{left:12%;top:24%}.glow-two{right:13%;top:36%}
+.gift{position:absolute;z-index:2;bottom:12px;left:4%;width:210px;height:135px;border-radius:8px 8px 2px 2px;background:linear-gradient(100deg,#d7dbe2,#fff 48%,#c7ccd4);box-shadow:0 12px 25px #8295ad}
+.gift:before{content:"";position:absolute;left:0;right:0;top:-17px;height:24px;border-radius:7px;background:linear-gradient(90deg,#dce0e7,#fff,#c8ced8)}
+.gift-ribbon{position:absolute;left:43%;top:-17px;bottom:0;width:25px;background:linear-gradient(90deg,#a5000b,#ed252d,#a90009)}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;top:-55px;width:62px;height:44px;border:9px solid #c3131b;border-radius:70% 70% 15% 70%;filter:drop-shadow(0 3px 2px #8d0000)}
+.gift-bow:before{left:35px;transform:rotate(25deg)}.gift-bow:after{left:91px;transform:scaleX(-1) rotate(25deg)}
+.ornament{position:absolute;z-index:2;bottom:18px;border-radius:50%;box-shadow:inset -12px -10px 20px rgba(0,0,0,.2),inset 8px 8px 15px rgba(255,255,255,.65),0 8px 15px rgba(35,52,79,.22)}
+.ornament-red{left:28%;width:112px;height:112px;background:radial-gradient(circle at 30% 25%,#ff7b78,#c40010 55%,#78000a)}
+.ornament-red:before{content:"";position:absolute;width:20px;height:12px;top:-9px;left:calc(50% - 10px);background:#d5a12b;border-radius:4px}
+.ornament-red span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:54px}
+.ornament-gold{right:28%;width:65px;height:65px;background:radial-gradient(circle at 30% 25%,#fff0a4,#d99b18 60%,#9c6410)}
+.lantern{position:absolute;z-index:2;right:5%;bottom:16px;width:100px;height:160px;border:7px solid #b77916;border-top-width:14px;border-radius:14px 14px 8px 8px;background:linear-gradient(90deg,rgba(222,152,34,.45),rgba(255,224,132,.75),rgba(180,105,14,.5));box-shadow:inset 0 0 25px #ffe08a,0 0 35px rgba(247,183,63,.35)}
+.lantern:before{content:"";position:absolute;left:-15px;right:-15px;top:-23px;height:17px;border-radius:50%;background:#b77916}
+.lantern:after{content:"";position:absolute;left:27px;top:-49px;width:34px;height:31px;border:5px solid #b77916;border-bottom:0;border-radius:30px 30px 0 0}
+.lantern span{position:absolute;inset:13px;background:repeating-linear-gradient(90deg,transparent 0 20px,rgba(168,101,12,.55) 21px 25px),linear-gradient(#fff4c2,#ffc84c);opacity:.9}
+.lantern i{position:absolute;left:43px;top:56px;width:8px;height:40px;border-radius:50%;background:#fff9b4;box-shadow:0 0 25px 13px #ffcf54}
+.snow-ground{position:absolute;z-index:1;bottom:-45px;left:-5%;width:110%;height:100px;border-radius:50% 50% 0 0;background:linear-gradient(#fff,#e7f0fb);box-shadow:0 -8px 30px rgba(255,255,255,.9)}
+.footer{width:min(960px,94%);margin:0 auto 24px;display:flex;justify-content:space-between;gap:12px;color:#61708a;font-size:11px}
+.toast{position:fixed;z-index:10;bottom:22px;left:50%;transform:translate(-50%,20px);padding:11px 16px;border-radius:30px;background:#10264f;color:white;font-size:12px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;overflow-wrap:anywhere}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:620px){
+ .topbar{align-items:flex-start}.brand-name{font-size:14px}.brand-name small{font-size:8px}.brand-symbol{transform:scale(.85) skew(-13deg);transform-origin:left center}
+ .top-actions{gap:6px}select,.share-button{padding:9px 10px;font-size:10px}
+ .greeting-card{min-height:760px;padding:45px 18px 220px;border-radius:16px}
+ .mini-brand{margin-bottom:25px}.mini-symbol{width:48px;height:48px;font-size:25px}
+ .message{font-size:26px}.new-year{font-size:14px}
+ .gift{width:145px;height:100px;left:-4%;bottom:20px}.gift-bow:before,.gift-bow:after{width:43px;height:32px;border-width:7px;top:-43px}.gift-bow:before{left:22px}.gift-bow:after{left:60px}
+ .ornament-red{width:82px;height:82px;left:29%;bottom:23px}.ornament-red span{font-size:39px}.ornament-gold{width:48px;height:48px;right:27%;bottom:26px}
+ .lantern{width:68px;height:118px;right:2%;bottom:24px;border-width:5px}.lantern:after{left:18px;top:-40px}.lantern i{left:28px;top:40px}
+ .pine{font-size:30px;letter-spacing:2px}.footer{flex-direction:column;text-align:center}
+}
+@media(max-width:380px){.topbar{flex-wrap:wrap}.top-actions{margin-left:auto}h1{font-size:58px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

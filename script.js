@@ -1,0 +1,95 @@
+const translations = {
+  fr: {
+    tagline: "L’assurance pour tous vos services", season: "En cette période de fête",
+    headline: "Joyeux Noël !",
+    message: "Lorondo Services vous adresse ses vœux les plus chaleureux de bonheur, de paix, de santé et de prospérité.",
+    newYear: "Que la nouvelle année 2027 vous apporte de belles réussites, de nouvelles opportunités et de précieux moments de joie.",
+    signature: "Avec toute notre gratitude,", closing: "Merci pour votre confiance. Au plaisir de vous accompagner en 2027.",
+    language: "Choisir la langue", share: "Partager", copied: "Lien copié !", footer: "Tous nos vœux pour les fêtes et la nouvelle année.",
+    title: "Joyeux Noël & Bonne année 2027 — Lorondo Services"
+  },
+  en: {
+    tagline: "Insurance for all your services", season: "During this festive season",
+    headline: "Merry Christmas!",
+    message: "Lorondo Services sends you its warmest wishes for happiness, peace, good health and prosperity.",
+    newYear: "May 2027 bring you great achievements, new opportunities and many precious moments of joy.",
+    signature: "With our heartfelt appreciation,", closing: "Thank you for your trust. We look forward to supporting you in 2027.",
+    language: "Choose language", share: "Share", copied: "Link copied!", footer: "Warmest wishes for the festive season and the New Year.",
+    title: "Merry Christmas & Happy New Year 2027 — Lorondo Services"
+  },
+  ro: {
+    tagline: "Asigurarea pentru toate serviciile dumneavoastră", season: "În această perioadă de sărbătoare",
+    headline: "Crăciun fericit!",
+    message: "Lorondo Services vă transmite cele mai calde urări de fericire, pace, sănătate și prosperitate.",
+    newYear: "Fie ca anul 2027 să vă aducă realizări frumoase, noi oportunități și multe momente prețioase de bucurie.",
+    signature: "Cu întreaga noastră recunoștință,", closing: "Vă mulțumim pentru încredere. Ne bucurăm să vă fim alături și în 2027.",
+    language: "Alegeți limba", share: "Distribuie", copied: "Link copiat!", footer: "Cele mai calde urări de sărbători și pentru Noul An.",
+    title: "Crăciun fericit și La mulți ani 2027 — Lorondo Services"
+  }
+};
+
+const languageSelect = document.getElementById("language");
+const toast = document.getElementById("toast");
+
+function setLanguage(lang) {
+  if (!Object.hasOwn(translations, lang)) lang = "fr";
+  const dictionary = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = dictionary[element.dataset.i18n];
+  });
+  languageSelect.value = lang;
+  document.title = dictionary.title;
+  try { localStorage.setItem("lorondo-language", lang); } catch (_) {}
+}
+
+languageSelect.addEventListener("change", (event) => setLanguage(event.target.value));
+
+let toastTimer;
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
+document.getElementById("shareButton").addEventListener("click", async () => {
+  const dictionary = translations[languageSelect.value];
+  const url = window.location.href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, text: dictionary.message + " " + dictionary.newYear, url });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(dictionary.copied);
+      return;
+    } catch (_) {}
+  }
+  showToast(url);
+});
+
+const snowContainer = document.getElementById("snow");
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const symbols = ["❄", "•", "✧"];
+  for (let i = 0; i < 34; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.fontSize = `${7 + Math.random() * 13}px`;
+    flake.style.animationDuration = `${9 + Math.random() * 15}s`;
+    flake.style.animationDelay = `${-Math.random() * 20}s`;
+    flake.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
+    snowContainer.appendChild(flake);
+  }
+}
+
+let savedLanguage = "fr";
+try { savedLanguage = localStorage.getItem("lorondo-language") || "fr"; } catch (_) {}
+setLanguage(savedLanguage);
