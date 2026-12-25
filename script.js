@@ -76,8 +76,8 @@ document.getElementById("shareButton").addEventListener("click", async () => {
 
 const snowContainer = document.getElementById("snow");
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const symbols = ["❄", "•", "✧"];
-  for (let i = 0; i < 34; i++) {
+  const symbols = ["❄", "❅", "❆", "•", "✧", "✦"];
+  for (let i = 0; i < 64; i++) {
     const flake = document.createElement("span");
     flake.className = "snowflake";
     flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
