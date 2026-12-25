@@ -8,8 +8,10 @@ Ouvrez `index.html` dans un navigateur ou servez le dossier avec un serveur HTTP
 
 ## Déploiement
 
-Copiez `index.html`, `styles.css` et `script.js` dans le dossier public de votre hébergement. Pour conserver un site existant, placez-les dans un sous-dossier, par exemple `voeux-2027`, plutôt que de remplacer sa page d'accueil. Utilisez HTTPS pour le partage et le presse-papiers.
+Copiez `index.html`, `styles.css`, `script.js` et `logo_LS.jpg` dans le dossier public de votre hébergement. Pour conserver un site existant, placez-les dans un sous-dossier, par exemple `voeux-2027`, plutôt que de remplacer sa page d'accueil. Utilisez HTTPS pour le partage et le presse-papiers.
 
 ## Personnalisation
 
 Les textes traduits sont dans l'objet `translations` de `script.js` ; le nom et le slogan figurent aussi dans `index.html`.
+
+Les vœux de nouvelle année s'affichent automatiquement à partir du 31 décembre 2026 à 00 h 00, heure de Bucarest (30 décembre à 22 h 00 UTC), pour les trois langues. La date dépend de l'horloge de l'appareil du visiteur ; JavaScript doit être activé.
