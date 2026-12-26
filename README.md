@@ -1,6 +1,6 @@
 # Lorondo Services — Carte de vœux Noël 2026 / Nouvel An 2027
 
-Site statique en HTML, CSS et JavaScript, sans dépendance serveur. La carte propose les textes en français, anglais et roumain, ainsi qu'un bouton de partage.
+Site statique en HTML, CSS et JavaScript, sans dépendance serveur. La carte propose les textes en français, anglais et roumain, un compte à rebours jusqu'à la fin de l'année selon le fuseau horaire du visiteur, ainsi qu'un bouton de partage.
 
 ## Prévisualisation
 

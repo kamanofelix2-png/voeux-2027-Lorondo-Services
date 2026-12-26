@@ -35,6 +35,13 @@ h1{font-family:"Great Vibes",cursive;font-size:clamp(70px,12vw,126px);font-weigh
 .gold-divider span:last-child{transform:scaleX(-1)}
 .message{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(23px,3.8vw,34px);line-height:1.28;margin:0 auto 18px;max-width:660px}
 .new-year{font-size:clamp(14px,2vw,17px);line-height:1.8;max-width:610px;margin:0 auto;color:#354d3c}
+.countdown{width:min(470px,100%);margin:22px auto 20px;padding:15px 18px;border:1px solid #e4d4ad;border-radius:14px;background:rgba(255,255,255,.58)}
+.countdown h2{margin:0 0 12px;color:#725522;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.countdown-units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.countdown-unit{display:flex;flex-direction:column;gap:3px}
+.countdown-unit span:first-child{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(23px,4vw,32px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.countdown-unit span:last-child{font-size:9px;color:#596b5c;text-transform:uppercase;letter-spacing:.5px}
+.countdown-timezone{margin:11px 0 0;color:#657366;font-size:10px}
 .signature{display:flex;flex-direction:column;gap:5px;margin:26px auto 12px;font-size:13px;color:#596b5c}
 .signature strong{font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:var(--navy)}
 .bottom-divider{margin:12px auto 10px}.closing{font-size:12px;line-height:1.7;color:#526a55;margin:0 auto;max-width:500px}

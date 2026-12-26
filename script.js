@@ -5,6 +5,9 @@ const translations = {
     message: "Pour Noël et les fêtes de fin d’année, Lorondo Services vous souhaite des moments remplis de joie, de douceur et de partage.",
     newYear: "Que la nouvelle année 2027 vous apporte de belles réussites, de nouvelles opportunités et de précieux moments de joie.",
     signature: "Avec toute notre gratitude,", closing: "Merci pour votre confiance. Au plaisir de vous accompagner en 2027.",
+    countdownTitle: "Compte à rebours jusqu’à la fin de l’année",
+    countdownDays: "jours", countdownHours: "heures", countdownMinutes: "minutes", countdownSeconds: "secondes",
+    timezoneLabel: "Fuseau horaire", countdownYearLabel: "fin de",
     language: "Choisir la langue", share: "Partager", copied: "Lien copié !", footer: "Tous nos vœux pour les fêtes et la nouvelle année.",
     title: "Joyeuses fêtes & Bonne année 2027 — Lorondo Services",
     newYearGreeting: {
@@ -20,6 +23,9 @@ const translations = {
     message: "For Christmas and the holiday season, Lorondo Services wishes you moments full of joy, warmth and togetherness.",
     newYear: "May 2027 bring you great achievements, new opportunities and many precious moments of joy.",
     signature: "With our heartfelt appreciation,", closing: "Thank you for your trust. We look forward to supporting you in 2027.",
+    countdownTitle: "Countdown to the end of the year",
+    countdownDays: "days", countdownHours: "hours", countdownMinutes: "minutes", countdownSeconds: "seconds",
+    timezoneLabel: "Time zone", countdownYearLabel: "end of",
     language: "Choose language", share: "Share", copied: "Link copied!", footer: "Warmest wishes for the festive season and the New Year.",
     title: "Happy Holidays & Happy New Year 2027 — Lorondo Services",
     newYearGreeting: {
@@ -35,6 +41,9 @@ const translations = {
     message: "De Crăciun și de sărbătorile de sfârșit de an, Lorondo Services vă dorește momente pline de bucurie, căldură și clipe frumoase alături de cei dragi.",
     newYear: "Fie ca anul 2027 să vă aducă realizări frumoase, noi oportunități și multe momente prețioase de bucurie.",
     signature: "Cu întreaga noastră recunoștință,", closing: "Vă mulțumim pentru încredere. Ne bucurăm să vă fim alături și în 2027.",
+    countdownTitle: "Numărătoare inversă până la sfârșitul anului",
+    countdownDays: "zile", countdownHours: "ore", countdownMinutes: "minute", countdownSeconds: "secunde",
+    timezoneLabel: "Fus orar", countdownYearLabel: "sfârșitul anului",
     language: "Alegeți limba", share: "Distribuie", copied: "Link copiat!", footer: "Cele mai calde urări de sărbători și pentru Noul An.",
     title: "Sărbători fericite și La mulți ani 2027 — Lorondo Services",
     newYearGreeting: {
@@ -132,6 +141,26 @@ function scheduleNewYearGreeting() {
 }
 
 scheduleNewYearGreeting();
+const countdownTimezone = document.getElementById("countdownTimezone");
+countdownTimezone.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "local";
+
+function updateCountdown() {
+  const now = new Date();
+  const newYear = new Date(now.getFullYear() + 1, 0, 1);
+  const remaining = Math.max(0, newYear.getTime() - now.getTime());
+  const seconds = Math.floor(remaining / 1000);
+  document.getElementById("countdownDaysValue").textContent = String(Math.floor(seconds / 86400)).padStart(3, "0");
+  document.getElementById("countdownHoursValue").textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+  document.getElementById("countdownMinutesValue").textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  document.getElementById("countdownSecondsValue").textContent = String(seconds % 60).padStart(2, "0");
+  document.getElementById("countdownYear").textContent = String(newYear.getFullYear());
+}
+
+updateCountdown();
+window.setInterval(updateCountdown, 1000);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) setLanguage(languageSelect.value);
+  if (!document.hidden) {
+    setLanguage(languageSelect.value);
+    updateCountdown();
+  }
 });
